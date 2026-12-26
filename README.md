@@ -64,6 +64,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Test-Annuaire.ps1
 
 Ils ne changent aucun réglage. `Test-Acces.ps1` crée dans chaque dossier un petit fichier qu'il supprime aussitôt. Chaque script écrit un rapport dans `resultats/` ; copiez ces fichiers à côté du tableau de bord, et il les affiche.
 
+## Télécharger sans Git
+
+Le `.zip` de la [dernière version](https://github.com/Stayx3811/infra-acme/releases/latest) contient tout le projet. Il a été analysé par VirusTotal, sans aucune détection : [voir le rapport](https://www.virustotal.com/gui/file/17673ed368d7063be239360ab73a4577d5b93cf5508f56a41e92aaf338e97a8a).
+
+Le système peut quand même demander une confirmation, car les lanceurs ne sont pas signés :
+
+- Windows : « Informations complémentaires », puis « Exécuter quand même »
+- macOS : ouvrir le Terminal dans le dossier et taper `./lancer.sh`
+
 ## Ce qui est testé, et ce qui ne l'est pas
 
 À chaque modification, GitHub lance le tableau de bord et les scripts sous Linux, macOS et Windows. Les commandes Active Directory et DFS y sont remplacées par des imitations, les droits sont essayés sur de vrais dossiers.
