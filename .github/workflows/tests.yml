@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.systeme }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.systeme }}
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+      # Les tests Python relisent les rapports écrits par les scripts PowerShell.
+      ACME_RAPPORTS: rapports-ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Scripts PowerShell 7
+        shell: pwsh
+        run: ./tests/essai_scripts.ps1
+      - name: Scripts Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/essai_scripts.ps1
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      # Le vrai lanceur de chaque système, comme le ferait un utilisateur.
+      - name: Lanceur
+        run: python tests/essai_lanceur.py

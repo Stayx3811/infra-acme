@@ -1,0 +1,80 @@
+{
+  "domaine": "acme.example",
+  "partages": "\\\\acme.example\\Partages",
+  "poste": "bastion",
+  "sites": [
+    {
+      "id": "siege",
+      "nom": "Siège",
+      "reseaux": [
+        {"vlan": 10, "usage": "Administration", "reseau": "10.1.10.0/24"},
+        {"vlan": 20, "usage": "Serveurs", "reseau": "10.1.20.0/24"},
+        {"vlan": 30, "usage": "Sauvegarde", "reseau": "10.1.30.0/24"},
+        {"vlan": 100, "usage": "Direction", "reseau": "10.1.100.0/24"},
+        {"vlan": 110, "usage": "Production", "reseau": "10.1.110.0/24"},
+        {"vlan": 120, "usage": "Ventes", "reseau": "10.1.120.0/24"}
+      ]
+    },
+    {
+      "id": "filiale",
+      "nom": "Filiale",
+      "reseaux": [
+        {"vlan": 11, "usage": "Administration", "reseau": "10.2.11.0/24"},
+        {"vlan": 12, "usage": "Serveurs", "reseau": "10.2.12.0/24"},
+        {"vlan": 200, "usage": "Postes", "reseau": "10.2.200.0/24"},
+        {"vlan": 220, "usage": "Postes", "reseau": "10.2.220.0/24"}
+      ]
+    }
+  ],
+  "liaison": {"nom": "VPN IPsec", "de": "siege", "vers": "filiale"},
+  "machines": [
+    {"id": "pfs-siege", "site": "siege", "nom": "PFS-SIEGE", "role": "Pare-feu, VPN", "adresse": "10.1.10.254"},
+    {"id": "bastion", "site": "siege", "nom": "BASTION", "role": "Administration", "adresse": "10.1.10.99"},
+    {"id": "ad1", "site": "siege", "nom": "AD1", "role": "Annuaire, DNS, DHCP", "adresse": "10.1.20.1"},
+    {"id": "dfs-r1", "site": "siege", "nom": "DFS-R1", "role": "Dossiers partagés", "adresse": "10.1.20.2"},
+    {"id": "veeam", "site": "siege", "nom": "VEEAM", "role": "Sauvegarde", "adresse": "10.1.30.1"},
+    {"id": "client1", "site": "siege", "nom": "CLIENT1", "role": "Poste de travail", "adresse": "10.1.110.100"},
+    {"id": "pfs-filiale", "site": "filiale", "nom": "PFS-FILIALE", "role": "Pare-feu, VPN", "adresse": "10.2.11.254"},
+    {"id": "ad2", "site": "filiale", "nom": "AD2", "role": "Annuaire, DNS, DHCP", "adresse": "10.2.12.11"},
+    {"id": "dfs-r2", "site": "filiale", "nom": "DFS-R2", "role": "Dossiers partagés", "adresse": "10.2.12.22"},
+    {"id": "client2", "site": "filiale", "nom": "CLIENT2", "role": "Poste de travail", "adresse": "10.2.200.150"}
+  ],
+  "flux": [
+    {"cible": "pfs-siege", "port": 443, "service": "Interface web", "attendu": "ouvert"},
+    {"cible": "ad1", "port": 389, "service": "Annuaire LDAP", "attendu": "ouvert"},
+    {"cible": "ad1", "port": 88, "service": "Connexion Kerberos", "attendu": "ouvert"},
+    {"cible": "ad1", "port": 53, "service": "DNS", "attendu": "ouvert"},
+    {"cible": "ad1", "port": 5985, "service": "PowerShell à distance", "attendu": "ouvert"},
+    {"cible": "ad1", "port": 3389, "service": "Bureau à distance", "attendu": "ferme"},
+    {"cible": "dfs-r1", "port": 445, "service": "Partages SMB", "attendu": "ouvert"},
+    {"cible": "dfs-r1", "port": 5985, "service": "PowerShell à distance", "attendu": "ouvert"},
+    {"cible": "veeam", "port": 5985, "service": "PowerShell à distance", "attendu": "ouvert"},
+    {"cible": "client1", "port": 445, "service": "Partages SMB", "attendu": "ferme"},
+    {"cible": "client1", "port": 3389, "service": "Bureau à distance", "attendu": "ferme"},
+    {"cible": "ad2", "port": 389, "service": "Annuaire LDAP", "attendu": "ouvert"},
+    {"cible": "ad2", "port": 88, "service": "Connexion Kerberos", "attendu": "ouvert"},
+    {"cible": "ad2", "port": 53, "service": "DNS", "attendu": "ouvert"},
+    {"cible": "ad2", "port": 5985, "service": "PowerShell à distance", "attendu": "ouvert"},
+    {"cible": "dfs-r2", "port": 445, "service": "Partages SMB", "attendu": "ouvert"},
+    {"cible": "dfs-r2", "port": 5985, "service": "PowerShell à distance", "attendu": "ouvert"},
+    {"cible": "pfs-filiale", "port": 443, "service": "Interface web", "attendu": "ferme"},
+    {"cible": "client2", "port": 445, "service": "Partages SMB", "attendu": "ferme"}
+  ],
+  "annuaire": {
+    "controleurs": 2,
+    "etendues_dhcp": 5,
+    "strategies": ["LAPS - compte local", "Utilisateurs - Lecteur P"]
+  },
+  "fichiers": {
+    "groupe": "RG-Partages",
+    "dossier": "Partages",
+    "serveurs": ["DFS-R1", "DFS-R2"],
+    "racines": 2,
+    "retard_max": 0
+  },
+  "droits": {
+    "Direction": {"Commun": "écriture", "Direction": "écriture", "Production": "écriture", "Ventes": "écriture"},
+    "Production": {"Commun": "écriture", "Direction": "lecture", "Production": "écriture", "Ventes": "lecture"},
+    "Ventes": {"Commun": "écriture", "Direction": "lecture", "Production": "lecture", "Ventes": "écriture"}
+  }
+}

@@ -1,0 +1,61 @@
+.pages { display: grid; gap: 34px; padding: 22px var(--marge) 60px; }
+.pages > * { min-width: 0; }
+.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 12px; }
+.annonce .actions { margin-top: 9px; }
+.annonce .bouton { min-height: 34px; font-size: .86rem; }
+.bandeau small { display: block; color: var(--texte-3); font-size: .84rem; }
+
+.sites { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: stretch; }
+.site { border: 1px solid var(--filet); border-radius: 8px; background: var(--plan); padding: 16px; min-width: 0; }
+.site h3 { font-size: 1.05rem; }
+.site .reseaux { color: var(--texte-3); font-size: .84rem; margin: 3px 0 10px; }
+.site ul { list-style: none; margin: 0; padding: 0; }
+.site li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 14px; padding: 9px 0; border-top: 1px solid var(--filet); }
+.site li b { font-weight: 600; }
+.site li .etat { justify-self: end; }
+.site li .role { color: var(--texte-2); font-size: .88rem; }
+.site li .adresse { color: var(--texte-3); font: .82rem/1.6 var(--mono); text-align: right; }
+
+/* Le trait de liaison traverse la colonne centrale : plein quand le tunnel répond, interrompu sinon. */
+.liaison { position: relative; display: grid; align-content: center; justify-items: center; }
+.liaison::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--bon); }
+.liaison.grave::before { border-top: 2px dashed var(--grave); }
+.liaison.neutre::before { border-top-color: var(--filet-fort); }
+.liaison > div { position: relative; display: grid; justify-items: center; gap: 2px; padding: 10px 8px; background: var(--fond); text-align: center; font-size: .9rem; }
+
+#flux tr.ecart td { background: color-mix(in srgb, var(--grave) 9%, transparent); }
+#flux td:first-child { font-weight: 600; }
+
+.rapport { border-bottom: 1px solid var(--filet); }
+.rapport:first-child { border-top: 1px solid var(--filet); }
+.rapport summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 12px 0; cursor: pointer; list-style: none; }
+.rapport summary::-webkit-details-marker { display: none; }
+.rapport summary > svg { color: var(--texte-3); }
+.rapport[open] summary > svg { transform: rotate(180deg); }
+.rapport summary b { font-weight: 600; }
+.rapport summary .discret { margin-left: auto; }
+.rapport .defile { padding: 0 0 14px 26px; }
+
+.passages { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: 3px; height: 54px; }
+.passages li { flex: 0 1 14px; min-width: 3px; height: 100%; display: flex; align-items: flex-end; background: var(--plan-2); border-radius: 3px; overflow: hidden; }
+.passages i { display: block; width: 100%; background: var(--bon); }
+.passages .ecart i { background: var(--alerte); }
+
+@media (max-width: 820px) {
+  .sites { grid-template-columns: minmax(0, 1fr); }
+  .liaison { min-height: 92px; }
+  .liaison::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0 !important; border-left: 2px solid var(--bon); }
+  .liaison.grave::before { border-left: 2px dashed var(--grave); }
+  .liaison.neutre::before { border-left-color: var(--filet-fort); }
+}
+@media (max-width: 620px) {
+  .bandeau { grid-template-columns: 1fr 1fr; }
+  #flux table, #flux tbody { display: block; }
+  #flux thead { display: none; }
+  #flux tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--filet); }
+  #flux td { border: 0; padding: 0; background: none !important; }
+  #flux td.etiquette { color: var(--texte-3); font-size: .86rem; }
+  #flux td.nombre { text-align: right; }
+  .rapport summary .discret { margin-left: 26px; width: 100%; }
+  .rapport .defile { padding-left: 0; }
+}

@@ -1,0 +1,8 @@
+infra.json
+resultats/*
+!resultats/.gitkeep
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+rapports-ci/

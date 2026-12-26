@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="jeton" content="{{JETON}}">
+<title>Infrastructure ACME</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="barre">
+  <h1><i data-ic="network"></i>Infrastructure ACME</h1>
+  <span id="resume" role="status"></span>
+  <div class="actions">
+    <button class="bouton" id="suivre" aria-pressed="false" title="Refait les tests toutes les minutes"><i data-ic="activity"></i>Suivre</button>
+    <button class="bouton plein" id="verifier"><i data-ic="refresh-cw"></i>Vérifier</button>
+  </div>
+</header>
+<div class="annonce" id="demo" hidden>
+  <i data-ic="flask-conical"></i>
+  <div><p>Démonstration : une maquette remplace les machines. Provoquez une panne pour voir ce que la page affiche.</p>
+  <div class="actions" id="pannes"></div></div>
+</div>
+
+<dl class="bandeau" id="chiffres"></dl>
+
+<main class="pages">
+  <section aria-labelledby="t-sites">
+    <div class="tete"><h2 id="t-sites">Les deux sites</h2><span class="discret" id="date"></span></div>
+    <div class="sites" id="sites"></div>
+  </section>
+
+  <section aria-labelledby="t-flux">
+    <div class="tete"><h2 id="t-flux">Flux testés</h2><button class="bouton" id="ecarts" aria-pressed="false">Écarts seulement</button></div>
+    <div class="defile" id="flux"></div>
+  </section>
+
+  <section aria-labelledby="t-rapports">
+    <div class="tete"><h2 id="t-rapports">Rapports des scripts PowerShell</h2></div>
+    <div id="rapports"></div>
+  </section>
+
+  <section aria-labelledby="t-passages">
+    <div class="tete"><h2 id="t-passages">Derniers passages</h2><span class="discret" id="legende"></span></div>
+    <ol class="passages" id="passages"></ol>
+  </section>
+</main>
+</body>
+</html>
